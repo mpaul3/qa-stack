@@ -104,3 +104,37 @@ export async function previewAction(filters) {
   const data = await res.json();
   return data;
 }
+// ─── QA API ──────────────────────────────────────────────────────────────────
+
+export async function fetchQAScenarios() {
+  const res = await fetch(`${BASE_URL}/api/qa/scenarios`);
+  return res.json();
+}
+
+export async function createQAScenario(scenario) {
+  const res = await fetch(`${BASE_URL}/api/qa/scenarios`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(scenario),
+  });
+  return res.json();
+}
+
+export async function deleteQAScenario(id) {
+  const res = await fetch(`${BASE_URL}/api/qa/scenarios/${id}`, {
+    method: 'DELETE',
+  });
+  return res.json();
+}
+
+export async function runQAScenario(id) {
+  const res = await fetch(`${BASE_URL}/api/qa/run/${id}`, {
+    method: 'POST',
+  });
+  return res.json();
+}
+
+export async function fetchQAResults() {
+  const res = await fetch(`${BASE_URL}/api/qa/results`);
+  return res.json();
+}

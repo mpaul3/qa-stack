@@ -24,6 +24,8 @@ Rules:
 - If multiple account IDs are mentioned, return them comma separated: "ACC-001,ACC-002"
 - If multiple merchants are mentioned, return them comma separated: "Amazon,Tesco"
 - If multiple statuses are mentioned, return them comma separated: "Pending,Flagged"
+- Never wrap filter fields inside a "filter" key unless an action is also present
+- Filter-only responses must be flat JSON: {"status":"Pending"} not {"filter":{"status":"Pending"}}
 
 Action detection:
 - If the query contains action words like "mark as", "set to", "flag", "update", return an "action" field
@@ -51,7 +53,11 @@ Output: {"filter":{"status":"Pending","country":"DE"},"action":"mark-reviewed"}
 Input: "flag all transactions from Amazon over 10000"
 Output: {"filter":{"merchant":"Amazon","amount_min":10000},"action":"flag"}
 
+WRONG: {"filter": {"status": "Pending", "country": "DE"}}
+RIGHT: {"status": "Pending", "country": "DE"}
 
+WRONG (no action present): {"filter": {"status": "Failed", "currency": "EUR"}}
+RIGHT: {"status": "Failed", "currency": "EUR"}
 
 Only return valid JSON. Nothing else.`;
 
